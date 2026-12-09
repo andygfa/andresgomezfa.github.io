@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Andrés Gómez Fá — Senior Lead CX & UX Strategy Specialist</title>
+    
+    <!-- Google Fonts: Inter, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        lightBg: '#F9F9F8',
+                        lightCard: '#FFFFFF',
+                        lightBorder: '#E5E5E3',
+                        darkBg: '#09090B',
+                        darkCard: '#121215',
+                        darkBorder: '#242429',
+                        accentEmerald: '#10B981',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: clip;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        /* Fallback para navegadores sin overflow-x: clip manteniendo sticky funcional */
+        @supports not (overflow-x: clip) {
+            body {
+                overflow-x: hidden;
+            }
+        }
+        section[id] {
+            scroll-margin-top: 6.5rem;
+        }
+
+        /* Patrón de grilla sutil tipo estudio en el fondo del Hero */
+        .bg-studio-grid {
+            background-size: 32px 32px;
+            background-image: 
+                linear-gradient(to right, rgba(161, 161, 170, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(161, 161, 170, 0.08) 1px, transparent 1px);
+        }
+
+        /* Tipografía fluida Mobile-First */
+        .hero-headline {
+            font-size: clamp(2rem, 5.2vw, 3.35rem);
+            line-height: 1.08;
+        }
+
+        /* Animación sutil para pulso de disponibilidad */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.85); opacity: 0.9; }
+            70% { transform: scale(1.9); opacity: 0; }
+            100% { transform: scale(1.9); opacity: 0; }
+        }
+        .pulse-dot::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background-color: #10B981;
+            animation: pulse-ring 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+        }
+
+        /* Scrollbar minimalista */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(161, 161, 170, 0.35);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(161, 161, 170, 0.55);
+        }
+    </style>
+</head>
+<body class="bg-lightBg text-zinc-900 dark:bg-darkBg dark:text-zinc-100 transition-colors duration-300 selection:bg-zinc-900 selection:text-white dark:selection:bg-white dark:selection:text-zinc-950">
+
+    <!-- =========================================================
+         1. HEADER STICKY GLASSMORPHISM (MOBILE-FIRST + NAV RÁPIDA)
+    ========================================================== -->
+    <header id="main-header" class="sticky top-0 left-0 right-0 z-50 w-full backdrop-blur-xl bg-lightBg/95 dark:bg-darkBg/95 border-b border-lightBorder dark:border-darkBorder shadow-2xs transition-all">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            
+            <!-- Marca & Estado en Vivo -->
+            <a href="#top" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 font-display font-bold text-xs flex items-center justify-center tracking-tight shadow-sm shrink-0">
+                    AGF
+                </div>
+                <div class="flex flex-col min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span class="font-display font-bold text-sm tracking-tight text-zinc-900 dark:text-white truncate">Andrés Gómez Fá</span>
+                        <span class="relative inline-flex w-2 h-2 rounded-full bg-emerald-500 pulse-dot shrink-0" title="Disponible para proyectos estratégicos"></span>
+                    </div>
+                    <span class="font-mono text-[10px] sm:text-[11px] text-zinc-500 dark:text-zinc-400 truncate">Senior Lead CX & UX Strategy</span>
+                </div>
+            </a>
+
+            <!-- Navegación Central (Desktop) con Scrollspy -->
+            <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-1 p-1 rounded-full bg-zinc-200/70 dark:bg-zinc-900/90 border border-lightBorder dark:border-darkBorder text-xs font-medium">
+                <a href="#casos" data-nav-link="casos" class="nav-link px-3.5 py-1.5 rounded-full text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-white dark:hover:bg-zinc-800 transition">Casos</a>
+                <a href="#trayectoria" data-nav-link="trayectoria" class="nav-link px-3.5 py-1.5 rounded-full text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-white dark:hover:bg-zinc-800 transition">Trayectoria</a>
+                <a href="#stack" data-nav-link="stack" class="nav-link px-3.5 py-1.5 rounded-full text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-white dark:hover:bg-zinc-800 transition">Stack & IA</a>
+                <a href="#contacto" data-nav-link="contacto" class="nav-link px-3.5 py-1.5 rounded-full text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-white dark:hover:bg-zinc-800 transition">Contacto</a>
+            </nav>
+
+            <!-- Utilidades Derecha: Reloj GMT-3 + Tema + WhatsApp + Menú Mobile -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <!-- Reloj en Vivo San Juan AR (Desktop) -->
+                <div class="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-darkCard border border-lightBorder dark:border-darkBorder font-mono text-[11px] text-zinc-600 dark:text-zinc-400">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    <span class="live-clock-text">--:--</span>
+                    <span class="text-zinc-400 dark:text-zinc-500">GMT-3</span>
+                </div>
+
+                <!-- Alternador Modo Claro / Oscuro (Touch Target 40px+) -->
+                <button id="theme-toggle" type="button" aria-label="Cambiar tema" class="w-10 h-10 rounded-xl bg-white dark:bg-darkCard border border-lightBorder dark:border-darkBorder flex items-center justify-center text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 transition">
+                    <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <!-- CTA Directo WhatsApp -->
+                <a href="https://wa.me/542645151512?text=Hola%20Andr%C3%A9s%2C%20vi%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer" aria-label="Hablemos por WhatsApp" class="inline-flex items-center justify-center gap-2 w-10 sm:w-auto h-10 sm:px-3.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 text-xs font-semibold hover:opacity-90 transition shadow-sm">
+                    <svg class="w-5 h-5 sm:w-4 sm:h-4 text-emerald-400 dark:text-emerald-600 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                    </svg>
+                    <span class="hidden sm:inline">Hablemos</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Barra Rápida de Secciones Siempre Visible en Mobile -->
+        <nav aria-label="Navegación rápida móvil" class="md:hidden flex items-center justify-between gap-1 px-3 py-1.5 border-t border-lightBorder/70 dark:border-darkBorder/70 bg-zinc-100/80 dark:bg-zinc-950/80 text-[11px] font-mono overflow-x-auto">
+            <a href="#casos" data-nav-link="casos" class="nav-link flex-1 text-center py-1 px-2 rounded-lg text-zinc-600 dark:text-zinc-300 whitespace-nowrap transition">Casos</a>
+            <a href="#trayectoria" data-nav-link="trayectoria" class="nav-link flex-1 text-center py-1 px-2 rounded-lg text-zinc-600 dark:text-zinc-300 whitespace-nowrap transition">Trayectoria</a>
+            <a href="#stack" data-nav-link="stack" class="nav-link flex-1 text-center py-1 px-2 rounded-lg text-zinc-600 dark:text-zinc-300 whitespace-nowrap transition">Stack & IA</a>
+            <a href="#contacto" data-nav-link="contacto" class="nav-link flex-1 text-center py-1 px-2 rounded-lg text-zinc-600 dark:text-zinc-300 whitespace-nowrap transition">Contacto</a>
+        </nav>
+    </header>
+
+    <!-- =========================================================
+         2. HERO MOBILE-FIRST (FOTO PROTAGONISTA + TOGGLE 5/20 MIN)
+    ========================================================== -->
+    <section id="top" class="relative overflow-hidden bg-studio-grid border-b border-lightBorder dark:border-darkBorder">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 sm:pt-10 sm:pb-16 lg:pt-16 lg:pb-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                
+                <!-- STUDIO CARD COMPACTA CON FOTO FIJA (PRIMERO EN MOBILE, DERECHA EN DESKTOP) -->
+                <div class="order-1 lg:order-2 lg:col-span-4 flex justify-center lg:justify-end">
+                    <div class="relative w-full max-w-[260px] sm:max-w-[290px] lg:max-w-[310px]">
+                        <div class="p-2.5 rounded-3xl bg-white dark:bg-darkCard border border-lightBorder dark:border-darkBorder shadow-xl">
+                            
+                            <!-- Contenedor Fotográfico Compacto y Limpio -->
+                            <div class="relative aspect-[4/4.3] w-full overflow-hidden rounded-2xl bg-zinc-200 dark:bg-zinc-800">
+                                <img id="hero-profile-photo"
+                                     src="https://drive.google.com/thumbnail?id=1xPplL0SJlH6hyFU2Bh5z4ZdX57TSC3rm&sz=w1200"
+                                     referrerpolicy="no-referrer"
+                                     alt="Andrés Gómez Fá — Senior Lead CX & UX Strategy Specialist"
+                                     onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='https://lh3.googleusercontent.com/d/1xPplL0SJlH6hyFU2Bh5z4ZdX57TSC3rm';}else{this.onerror=null;this.src='https://placehold.co/800x920/18181b/f4f4f5?text=Andres+Gomez+Fa';}"
+                                     class="w-full h-full object-cover object-top transition duration-500 hover:scale-[1.02]">
+
+                                <!-- Badge Único: Ubicación -->
+                                <div class="absolute bottom-3 left-3">
+                                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full backdrop-blur-md bg-white/90 dark:bg-zinc-950/85 border border-white/40 dark:border-zinc-700/70 shadow-sm">
+                                        <span class="text-xs">📍</span>
+                                        <span class="text-[10px] sm:text-[11px] font-mono font-medium text-zinc-900 dark:text-zinc-100">Argentina • Remoto Global</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COLUMNA TEXTO & TOGGLE LECTURA (SEGUNDO EN MOBILE, IZQUIERDA EN DESKTOP) -->
+                <div class="order-2 lg:order-1 lg:col-span-8 space-y-6 sm:space-y-7">
+                    
+                    <!-- Eyebrow Técnico -->
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white dark:bg-darkCard border border-lightBorder dark:border-darkBorder shadow-2xs max-w-full">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                        <span class="font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-wider text-zinc-600 dark:text-zinc-300 truncate">
+                            +8 Años • Estrategia CX/UX & AI-Driven Product
+                        </span>
+                    </div>
+
+                    <!-- Titular Display Fluido -->
+                    <div class="space-y-3.5 sm:space-y-4">
+                        <h1 class="hero-headline font-display font-extrabold tracking-tight text-zinc-900 dark:text-white">
+                            Diseño productos digitales que resuelven problemas reales y escalan el negocio.
+                        </h1>
+                        
+                        <!-- Resumen dinámico según modo 5 min / 20 min -->
+                        <p id="hero-summary-5min" class="text-sm sm:text-base lg:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl">
+                            Soy <strong class="font-semibold text-zinc-900 dark:text-zinc-100">Andrés Gómez Fá</strong>, Senior CX/UX. Acompaño a equipos multidisciplinarios en ecosistemas de fintech, banca enterprise y retail, en LATAM, guiando el proceso desde la investigación y el discovery acelerado con IA hasta la entrega en producción.
+                        </p>
+
+                        <div id="hero-summary-20min" class="hidden space-y-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl">
+                            <p>
+                                Soy <strong class="font-semibold text-zinc-900 dark:text-zinc-100">Andrés Gómez Fá</strong>, Senior CX / Product Designer. A lo largo de más de 8 años de trayectoria, me he especializado en conectar la estrategia de negocio con experiencias digitales que resuelven problemas reales de los usuarios.
+                            </p>
+                            <p>
+                                Lidero y acompaño a células transdisciplinarias en ecosistemas complejos de fintech, banca enterprise y retail, en LATAM. Mi enfoque no se limita a diseñar interfaces atractivas: guío el proceso de punta a punta, abarcando desde la investigación cualitativa y el discovery acelerado mediante flujos impulsados por IA, hasta la arquitectura de información, la validación y la entrega lista para producción. Creo firmemente que un gran producto surge de equilibrar la empatía con el usuario, la eficiencia operativa del equipo y las métricas clave de crecimiento.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- SELECTOR INTERACTIVO DE PROFUNDIDAD DE LECTURA (5 MIN VS 20 MIN) -->
+                    <div class="p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-darkCard border border-lightBorder dark:border-darkBorder shadow-xs space-y-3 max-w-xl">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                                Profundidad de lectura
+                            </span>
+                            <span id="reading-mode-badge" class="font-mono text-[10px] sm:text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 shrink-0">
+                                Vista Ejecutiva
+                            </span>
+                        </div>
+
+                        <!-- Control Segmentado Táctil (44px+ altura) -->
+                        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-lightBorder dark:border-darkBorder">
+                            <button id="btn-depth-5min" type="button" onclick="setReadingDepth('5min')" class="min-h-[42px] flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-xs">
+                                <span>⚡</span>
+                                <span>5 min • Ejecutivo</span>
+                            </button>
+                            <button id="btn-depth-20min" type="button" onclick="setReadingDepth('20min')" class="min-h-[42px] flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">
+                                <span>🔬</span>
+                                <span>20 min • Inmersión</span>
+                            </button>
+                        </div>
+
+                        <p id="reading-mode-hint" class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                            Ideal para reclutadores y líderes: métricas clave, impacto directo y selección curada de casos.
+                        </p>
+                    </div>
+
+                    <!-- Acciones Principales (Full-width en mobile, inline en desktop) -->
+                    <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
+                        <a href="https://wa.me/542645151512?text=Hola%20Andr%C3%A9s%2C%20me%20gustar%C3%ADa%20agendar%20una%20charla%20contigo." target="_blank" rel="noopener noreferrer" class="min-h-[46px] inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 font-semibold text-sm hover:opacity-90 transition shadow-sm">
+                            <span>Hablemos por WhatsApp</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M5 12h14M12 5l7 7-7 7"></path>
+                            </svg>
+                        </a>
+
+                        <a href="https://www.behance.net/andresagusb532" target="_blank" rel="noopener noreferrer" class="min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-darkCard border border-lightBorder dark:border-darkBorder text-zinc-900 dark:text-zinc-100 font-semibold text-sm hover:border-zinc-400 dark:hover:border-zinc-600 transition">
+                            <span class="font-mono font-bold text-blue-600 dark:text-blue-400">Bē</span>
+                            <span>Ver casos en Behance</span>
+                        </a>
+
+                        <button type="button" onclick="copyEmailAddress()" class="min-h-[42px] inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-transparent hover:bg-zinc-200/60 dark:hover:bg-zinc-800/70 text-zinc-600 dark:text-zinc-300 font-mono text-[11px] sm:text-xs transition truncate" title="Copiar correo electrónico">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span class="truncate">andresagustingomezfa@gmail.com</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         3. BANDA DE CLIENTES & 4 KPIS DE IMPACTO (2x2 MOBILE -> 4 DESKTOP)
+    ========================================================== -->
+    <section class="border-b border-lightBorder dark:border-darkBorder bg-white/60 dark:bg-darkCard/40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-8 space-y-6 sm:space-y-8">
+            
+            <!-- Logos / Nombres de Clientes Estratégicos -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-lightBorder dark:border-darkBorder">
+                <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-zinc-400 dark:text-zinc-500 shrink-0">
+                    Impacto regional en
+                </span>
+                <div class="flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-1.5 font-display font-bold text-xs sm:text-sm tracking-wide text-zinc-600 dark:text-zinc-300">
+                    <span>VISA, LATAM</span>
+                    <span class="text-zinc-300 dark:text-zinc-700">•</span>
+                    <span>Santander, Chile</span>
+                    <span class="text-zinc-300 dark:text-zinc-700">•</span>
+                    <span>Grupo Logrand, Monterrey</span>
+                    <span class="text-zinc-300 dark:text-zinc-700">•</span>
+                    <span>Oxxo, México</span>
+                    <span class="text-zinc-300 dark:text-zinc-700">•</span>
+                    <span>Yendly, Argentina</span>
+                    <span class="font-mono font-normal text-xs text-zinc-400 dark:text-zinc-500">, entre otros.</span>
+                </div>
+            </div>
+
+            <!-- Grid de 4 KPIs Destacados -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div class="p-3.5 sm:p-4 rounded-2xl bg-lightBg dark:bg-darkBg border border-lightBorder dark:border-darkBorder">
+                    <div class="font-mono font-bold text-xl sm:text-3xl text-zinc-900 dark:text-white tabular-nums">+8 años</div>
+                    <div class="mt-1 text-xs font-semibold text-zinc-800 dark:text-zinc-200">Construyendo Producto y CX</div>
+                    <p class="mt-1 text-[11px] text-zinc-500 dark:text-zinc-400 leading-snug">En startups, banca enterprise y retail, en Latam.</p>
+                </div>
+
+                <div class="p-3.5 sm:p-4 rounded-2xl bg-lightBg dark:bg-darkBg border border-lightBorder dark:border-darkBorder">
+                    <div class="font-mono font-bold text-xl sm:text-3xl text-emerald-600 dark:text-emerald-400 tabular-nums">+100</div>
+                    <div class="mt-1 text-xs font-semibold text-zinc-800 dark:text-zinc-200">Prototipos Validados</div>
+                    <p class="mt-1 text-[11px] text-zinc-500 dark:text-zinc-400 leading-snug">Flujos interactivos y MVPs creados desde 2025.</p>
+                </div>
+
+                <div class="p-3.5 sm:p-4 rounded-2xl bg-lightBg dark:bg-darkBg border border-lightBorder dark:border-darkBorder">
+                    <div class="font-mono font-bold text-xl sm:text-3xl text-zinc-900 dark:text-white tabular-nums">4 países</div>
+                    <div class="mt-1 text-xs font-semibold text-zinc-800 dark:text-zinc-200">Alcance Regional</div>
+                    <p class="mt-1 text-[11px] text-zinc-500 dark:text-zinc-400 leading-snug">Soluciones escaladas, en Chile, México, Ecuador y Argentina.</p>
+                </div>
+
+                <div class="p-3.5 sm:p-4 rounded-2xl bg-lightBg dark:bg-darkBg border border-lightBorder dark:border-darkBorder">
+                    <div class="font-mono font-bold text-xl sm:text-3xl text-zinc-900 dark:text-white tabular-nums">100%</div>
+                    <div class="mt-1 text-xs font-semibold text-zinc-800 dark:text-zinc-200">Foco en Negocio</div>
+                    <p class="mt-1 text-[11px] text-zinc-500 dark:text-zinc-400 leading-snug">Conexión directa entre decisiones de diseño y métricas clave.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         4. CASOS DE ESTUDIO SELECCIONADOS (CONECTADOS A BEHANCE)
+    ========================================================== -->
+    <section id="casos" class="py-12 sm:py-16 lg:py-20 border-b border-lightBorder dark:border-darkBorder">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+            
+            <!-- Cabecera de Sección -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div class="space-y-2">
+                    <span class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400">01 / Selected Work</span>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-zinc-900 dark:text-white">
+                        Casos de Estudio & Estrategia
+                    </h2>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 max-w-2xl">
+                        Proyectos de banca, fintech y productos digitales publicados en mi portfolio de Behance. Toca cada caso para inspeccionar el contexto, metodología y resultados.
+                    </p>
+                </div>
+
+                <a href="https://www.behance.net/andresagusb532" target="_blank" rel="noopener noreferrer" class="min-h-[42px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-darkCard border border-lightBorder dark:border-darkBorder text-xs font-semibold text-zinc-900 dark:text-white hover:border-zinc-400 dark:hover:border-zinc-600 transition self-start sm:self-auto">
+                    <span>Explorar Behance completo</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M7 17L17 7M7 7h10v10"></path>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Grid de 4 Casos de Estudio -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                
+                <!-- CASO 1: Programa de Loyalty para Banca -->
+                <article onclick="openCaseModal('loyalty')" class="group cursor-pointer rounded-2xl bg-white dark:bg-darkCard border border-lightBorder dark:border-darkBorder p-5 sm:p-6 hover:border-zinc-400 dark:hover:border-zinc-600 transition-all flex flex-col justify-between space-y-5">
+                    <div class="space-y-3.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 font-mono text-[10px] sm:text-[11px] font-medium text-zinc-700 dark:text-zinc-300">
+                                Banca & Fidelización • Santander
+                            </span>
+                            <span class="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400">+22% Conversión</span>
+                        </div>
+
+                        <h3 class="font-display font-bold text-lg sm:text-xl text-zinc-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                            Programa de Loyalty para Banca (Rewards & LATAM Pass)
+                        </h3>
+
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                            Liderazgo de un equipo de 3 diseñadores para el rediseño integral del flujo regional de fidelización y módulos de beneficios, gobernando el Design System corporativo.
+                        </p>
+
+                        <!-- Detalle extra visible solo en modo 20 min -->
+                        <div class="deep-only hidden p-3.5 rounded-xl bg-lightBg dark:bg-zinc-900/80 border border-lightBorder dark:border-darkBorder text-xs text-zinc-600 dark:text-zinc-300 space-y-1.5">
+                            <div class="font-mono text-[11px] font-semibold text-zinc-900 dark:text-white">🔬 Profundización Metodológica:</div>
+                            <p>Dirección de workshops de ideación in-situ, en Santiago de Chile, arquitectura de información validada mediante Card Sorting y Tree Testing, y reducción crítica de fricción en canje de puntos.</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-lightBorder dark:border-darkBorder flex items-center justify-between gap-2">
+                        <div class="flex flex-wrap gap-1.5 font-mono text-[10px] sm:text-[11px] text-zinc-500 dark:text-zinc-400">
+                            <span>UX Lead</span> • <span>Design System</span> • <span>Tree Testing</span>
+                        </div>
+                        <span class="inline-flex items-center gap-1 text-xs font-semibold text-zinc-900 dark:text-white group-hover:translate-x-1 transition-transform shrink-0">
+                            Ver caso →
+                        </span>
+                    </div>
+                </article>
+
+                <!-- CASO 2: Yendly App -->
+                <article onclick="openCaseModal('yendly')" class="group cursor-pointer rounded-2xl bg-white dark:bg-darkCard border border-lightBorder dark:border-darkBorder p-5 sm:p-6 hover:border-zinc-400 dark:hover:border-zinc-600 transition-all flex flex-col justify-between space-y-5">
+                    <div class="space-y-3.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 font-mono text-[10px] sm:text-[11px] font-medium text-zinc-700 dark:text-zinc-300">
+                                Mobile Product • Play Store & App Store
+                            </span>
+                            <span class="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400">+150% Base de Usuarios</span>
+                        </div>
+
+                        <h3 class="font-display font-bold text-lg sm:text-xl text-zinc-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                            Case Study Yendly — Producto Digital End-to-End
+                        </h3>
+
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                            Assessment estratégico del diseño original MVP, elevando la experiencia a otro nivel con propuestas clave como la pantalla de recomendados, que se volvió central para dar sentido a la propuesta de valor de la app.
+                        </p>
+
+                        <!-- Detalle extra visible solo en modo 20 min -->
+                        <div class="deep-only hidden p-3.5 rounded-xl bg-lightBg dark:bg-zinc-900/80 border border-lightBorder dark:border-darkBorder text-xs text-zinc-600 dark:text-zinc-300 space-y-1.5">
+                            <div class="font-mono text-[11px] font-semibold text-zinc-900 dark:text-white">🔬 Profundización Metodológica:</div>
+                            <p>Auditoría integral del MVP inicial, replanteo de arquitectura y flujos clave (happy/unhappy paths), diseño de la pantalla de recomendados como eje de descubrimiento y acompañamiento con ingeniería hasta salir a producción.</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-lightBorder dark:border-darkBorder flex items-center justify-between gap-2">
+                        <div class="flex flex-wrap gap-1.5 font-mono text-[10px] sm:text-[11px] text-zinc-500 dark:text-zinc-400">
+                            <span>Product Design</span> • <span>iOS / Android</span> • <span>Prototyping</span>
+                        </div>
+                        <span class="inline-flex items-center gap-1 text-xs font-semibold text-zinc-900 dark:text-white group-hover:translate-x-1 transition-transform shrink-0">
+                            Ver caso →
+                        </span>
+                    </div>
+                </article>
+
+                <!-- CASO 3: App The One (Logrand) -->
+                <article onclick="openCaseModal('theone')" class="group cursor-pointer rounded-2xl bg-white dark:bg-darkCard border border-lightBorder dark:border-darkBorder p-5 sm:p-6 hover:border-zinc-400 dark:hover:border-zinc-600 transition-all flex flex-col justify-between space-y-5">
+                    <div class="space-y-3.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 font-mono text-[10px] sm:text-[11px] font-medium text-zinc-700 dark:text-zinc-300">
+                                Loyalty & Mobile App • México
+                            </span>
+                            <span class="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400">Design System "Menta" instalado</span>
+                        </div>
+
+                        <h3 class="font-display font-bold text-lg sm:text-xl text-zinc-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                            Estrategia CX/UX & Producto — App The One (Logrand)
+                        </h3>
+
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                            Intervención integral de CX y UX para diagnosticar fricciones, alinear arquetipos y journeys, resolver flujos clave y dejar instalado el Design System "Menta" listo para escalar.
+                        </p>
+
+                        <!-- Detalle extra visible solo en modo 20 min -->
+                        <div class="deep-only hidden p-3.5 rounded-xl bg-lightBg dark:bg-zinc-900/80 border border-lightBorder dark:border-darkBorder text-xs text-zinc-600 dark:text-zinc-300 space-y-1.5">
+                            <div class="font-mono text-[11px] font-semibold text-zinc-900 dark:text-white">🔬 Profundización Metodológica:</div>
+                            <p>Assessment heurístico inicial, workshop de arquetipos, Customer Journey Map y Service Blueprint, definición de flujos críticos, instalación del Design System "Menta", testeos con usuarios y handoff a desarrollo.</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-lightBorder dark:border-darkBorder flex items-center justify-between gap-2">
+                        <div class="flex flex-wrap gap-1.5 font-mono text-[10px] sm:text-[11px] text-zinc-500 dark:text-zinc-400">
+                            <span>CX Strategy</span> • <span>Journey & Blueprint</span> • <span>Design System</span> • <span>Handoff</span>
+                        </div>
+                        <span class="inline-flex items-center gap-1 text-xs font-semibold text-zinc-900 dark:text-white group-hover:translate-x-1 transition-transform shrink-0">
+                            Ver caso →
+                        </span>
+                    </div>
+                </article>
+
+                <!-- CASO 4: Tarjeta Premium Visa / Banco Pacífico -->
+                <article onclick="openCaseModal('tarjeta')" class="group cursor-pointer rounded-2xl bg-white dark:bg-darkCard border border-lightBorder dark:border-darkBorder p-5 sm:p-6 hover:border-zinc-400 dark:hover:border-zinc-600 transition-all flex flex-col justify-between space-y-5">
+                    <div class="space-y-3.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 font-mono text-[10px] sm:text-[11px] font-medium text-zinc-700 dark:text-zinc-300">
+                                Banca Súper-Afluente • Visa & Banco Pacífico
+                            </span>
+                            <span class="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400">-30% Validación</span>
+                        </div>
+
+                        <h3 class="font-display font-bold text-lg sm:text-xl text-zinc-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                            Revalorización de Experiencia para Tarjeta Premium
+                        </h3>
+
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                            Liderazgo de workshops de co-creación en Quito para conceptualizar el Customer Journey integral de segmento súper-afluente y acelerar la validación ejecutiva.
+                        </p>
+
+                        <!-- Detalle extra visible solo en modo 20 min -->
+                        <div class="deep-only hidden p-3.5 rounded-xl bg-lightBg dark:bg-zinc-900/80 border border-lightBorder dark:border-darkBorder text-xs text-zinc-600 dark:text-zinc-300 space-y-1.5">
+                            <div class="font-mono text-[11px] font-semibold text-zinc-900 dark:text-white">🔬 Profundización Metodológica:</div>
+                            <p>Mapeo end-to-end del viaje omnicanal (onboarding físico/digital, concierge, beneficios exclusivos) alineando stakeholders regionales de Visa y Banco Pacífico.</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-lightBorder dark:border-darkBorder flex items-center justify-between gap-2">
+                        <div class="flex flex-wrap gap-1.5 font-mono text-[10px] sm:text-[11px] text-zinc-500 dark:text-zinc-400">
+                            <span>CX Strategy</span> • <span>Customer Journey</span> • <span>Co-creación</span>
+                        </div>
+                        <span class="inline-flex items-center gap-1 text-xs font-semibold text-zinc-900 dark:text-white group-hover:translate-x-1 transition-transform shrink-0">
+                            Ver caso →
+                        </span>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         5. TRAYECTORIA LABORAL ADAPTATIVA (5 MIN VS 20 MIN)
+    ========================================================== -->
+    <section id="trayectoria" class="py-12 sm:py-16 lg:py-20 border-b border-lightBorder dark:border-darkBorder">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+            
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div class="space-y-2">
+                    <span class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400">02 / Career & Leadership</span>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-zinc-900 dark:text-white">
+                        Trayectoria Profesional
+                    </h2>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400">
+                        +8 años evolucionando desde diseño digital y producto hasta liderazgo estratégico CX/UX, en LATAM.
+                    </p>
+                </div>
+
+                <!-- Botón rápido para alternar profundidad desde esta sección -->
+                <button type="button" onclick="toggleReadingDepth()" class="min-h-[42px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-darkCard border border-lightBorder dark:border-darkBorder text-xs font-mono font-medium text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 transition self-start sm:self-auto">
+                    <span id="section-depth-toggle-text">Cambiar a versión extendida</span>
+                </button>
+            </div>
+
+            <!-- Timeline de Experiencia -->
+            <div class="space-y-5 sm:space-y-6">
+                
+                <!-- 1. RAVEN (2023 - 2026) -->
+                <div class="rounded-2xl bg-white dark:bg-darkCard border border-lightBorder dark:border-darkBorder p-5 sm:p-8 space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-lightBorder dark:border-darkBorder">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 class="font-display font-bold text-xl text-zinc-900 dark:text-white">Raven</h3>
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-mono text-[11px] font-medium">Chile • Regional LATAM</span>
+                            </div>
+                            <p class="text-sm font-medium text-zinc-600 dark:text-zinc-300 mt-1">Senior Lead CX/UX & Product Consultant</p>
+                        </div>
+                        <span class="font-mono text-xs font-semibold px-3 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 self-start">
+                            2023 – 2026
+                        </span>
+                    </div>
+
+                    <!-- Vista Ejecutiva (5 min) -->
+                    <ul class="space-y-3 text-sm text-zinc-600 dark:text-zinc-300">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-emerald-500 font-bold mt-0.5 shrink-0">▪</span>
+                            <span><strong>Liderazgo de Células Transdisciplinares:</strong> Dirección de equipos de CX, UX/UI y Tech en proyectos estratégicos para banca, retail y corporaciones líderes, en Latinoamérica.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-emerald-500 font-bold mt-0.5 shrink-0">▪</span>
+                            <span><strong>Consultoría Regional & Cuentas Clave:</strong> Liderazgo estratégico y facilitación de procesos de descubrimiento, diseño y arquitectura para Santander, Visa, Parque Arauco, Banco Pacífico, Oxxo y Logrand.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-emerald-500 font-bold mt-0.5 shrink-0">▪</span>
+                            <span><strong>Madurez & Gobernanza UX/CX:</strong> Implementación de sistemas de diseño, mapeo de journeys y metodologías de investigación para escalar capacidades internas en clientes corporativos.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-emerald-500 font-bold mt-0.5 shrink-0">▪</span>
+                            <span><strong>Innovación & Flujos AI-Driven:</strong> Integración de herramientas de inteligencia artificial y prototipado rápido para acelerar procesos de ideación, validación y entrega.</span>
+                        </li>
+                    </ul>
+
+                    <!-- Vista Extendida (20 min): Grilla de 6 Clientes Relevantes en Raven -->
+                    <div class="deep-only hidden pt-4 border-t border-lightBorder dark:border-darkBorder grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+                        <div class="p-4 rounded-xl bg-lightBg dark:bg-zinc-900/70 border border-lightBorder dark:border-darkBorder space-y-1.5">
+                            <div class="font-mono text-xs font-bold text-zinc-900 dark:text-white">Santander — UX Lead Consultant</div>
+                            <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                Liderazgo de equipo de diseño para los programas Rewards y LATAM Pass. Dirección de workshops de ideación in-situ, en Santiago de Chile, rediseño de flujos regionales de fidelización, validación de arquitectura mediante Card Sorting y Tree Testing, y gobernanza de Design System.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-lightBg dark:bg-zinc-900/70 border border-lightBorder dark:border-darkBorder space-y-1.5">
+                            <div class="font-mono text-xs font-bold text-zinc-900 dark:text-white">Visa — UX Lead Consultant</div>
+                            <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                Consultoría estratégica de producto y experiencia para iniciativas regionales de medios de pago, liderando auditorías heurísticas, definición de estándares de usabilidad y alineación entre negocio, producto y equipos técnicos.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-lightBg dark:bg-zinc-900/70 border border-lightBorder dark:border-darkBorder space-y-1.5">
+                            <div class="font-mono text-xs font-bold text-zinc-900 dark:text-white">Parque Arauco — Product Designer</div>
+                            <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                Integración en célula de optimización de procesos digitales, enfocada en detectar cuellos de botella operativos, simplificar flujos clave y mejorar la eficiencia de la experiencia en canales del ecosistema retail.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-lightBg dark:bg-zinc-900/70 border border-lightBorder dark:border-darkBorder space-y-1.5">
+                            <div class="font-mono text-xs font-bold text-zinc-900 dark:text-white">Banco Pacífico (Ecuador) — UX Consultant</div>
+                            <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                Facilitación y ejecución UX en formato Design Sprint para co-crear, prototipar y validar propuestas de valor y soluciones digitales de banca junto a stakeholders del negocio.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-lightBg dark:bg-zinc-900/70 border border-lightBorder dark:border-darkBorder space-y-1.5">
+                            <div class="font-mono text-xs font-bold text-zinc-900 dark:text-white">Oxxo — UX & AI Process Consultant</div>
+                            <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                Diseño e implementación de soluciones basadas en inteligencia artificial aplicadas a procesos de remesas y envío de dinero, estructurando flujos conversacionales y transaccionales más simples y guiados.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-lightBg dark:bg-zinc-900/70 border border-lightBorder dark:border-darkBorder space-y-1.5">
+                            <div class="font-mono text-xs font-bold text-zinc-900 dark:text-white">Logrand (App The One) — Lead UX & CX Consultant</div>
+                            <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                Intervención integral, en Monterrey, México: assessment heurístico, workshop de arquetipos, Customer Journey Map y Service Blueprint, diseño de flujos clave, creación e instalación del Design System "Menta", testeos con usuarios y handoff a desarrollo.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid para experiencias anteriores -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+                    
+                    <!-- 2. iMenu (2023 - 2024) -->
+                    <div class="rounded-2xl bg-white dark:bg-darkCard border border-lightBorder dark:border-darkBorder p-5 sm:p-6 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">2023 – 2024</span>
+                                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">Argentina</span>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white">iMenu</h3>
+                                <p class="text-xs font-medium text-emerald-600 dark:text-emerald-400">Product Designer</p>
+                            </div>
+                            <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                Diseño y optimización de flujos de conversión y experiencia digital para restaurantes y comercios, mejorando la recurrencia de uso.
+                            </p>
+                            <div class="deep-only hidden pt-2 border-t border-lightBorder dark:border-darkBorder text-xs text-zinc-500 dark:text-zinc-400 space-y-1">
+                                <p>• Construcción de happy/unhappy paths y prototipos de alta fidelidad.</p>
+                                <p>• Definición de historias de usuario y mantenimiento de Design System.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Popapp.io (2021 - 2023) -->
+                    <div class="rounded-2xl bg-white dark:bg-darkCard border border-lightBorder dark:border-darkBorder p-5 sm:p-6 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">2021 – 2023</span>
+                                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">Argentina</span>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white">Popapp.io</h3>
+                                <p class="text-xs font-medium text-emerald-600 dark:text-emerald-400">Product Designer</p>
+                            </div>
+                            <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                Liderazgo del ciclo completo de diseño de producto, desde investigación formativa con usuarios hasta acompañamiento post-lanzamiento.
+                            </p>
+                            <div class="deep-only hidden pt-2 border-t border-lightBorder dark:border-darkBorder text-xs text-zinc-500 dark:text-zinc-400 space-y-1">
+                                <p>• Entrevistas cualitativas y validación continua con stakeholders.</p>
+                                <p>• Definición inicial y escalabilidad del Design System con ingeniería.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. 0264 Noticias (2018 - 2021) -->
+                    <div class="rounded-2xl bg-white dark:bg-darkCard border border-lightBorder dark:border-darkBorder p-5 sm:p-6 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">2018 – 2021</span>
+                                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">Argentina</span>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white">0264 Noticias</h3>
+                                <p class="text-xs font-medium text-emerald-600 dark:text-emerald-400">Creative Designer</p>
+                            </div>
+                            <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                Diseño y maquetación web en Webflow, identidad editorial, infografías y producción audiovisual digital.
+                            </p>
+                            <div class="deep-only hidden pt-2 border-t border-lightBorder dark:border-darkBorder text-xs text-zinc-500 dark:text-zinc-400 space-y-1">
+                                <p>• Arquitectura visual de medios digitales y sistemas editoriales.</p>
+                                <p>• Implementación responsive en Webflow y producción multimedia.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         6. STACK DE HERRAMIENTAS, METODOLOGÍAS & AI-DRIVEN WORKFLOW
+    ========================================================== -->
+    <section id="stack" class="py-12 sm:py-16 lg:py-20 border-b border-lightBorder dark:border-darkBorder bg-white/50 dark:bg-darkCard/30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+            
+            <div class="space-y-2">
+                <span class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400">03 / Capabilities & AI Stack</span>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-zinc-900 dark:text-white">
+                    Ecosistema Metodológico & AI-Driven
+                </h2>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 max-w-2xl">
+                    Combinación de estrategia CX/UX clásica de alto rigor con herramientas generativas de última generación para prototipar y validar sobre código real.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+                
+                <!-- Pilar 1: AI-Driven Product & Workflow -->
+                <div class="rounded-2xl bg-white dark:bg-darkCard border border-lightBorder dark:border-darkBorder p-5 sm:p-6 space-y-4">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-mono font-bold text-sm">
+                        AI
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white">AI-Driven Product & Workflow</h3>
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                        Síntesis cualitativa, automatización de arquetipos y construcción de MVPs funcionales en código.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                        <span class="px-2.5 py-1 rounded-lg bg-lightBg dark:bg-zinc-900 border border-lightBorder dark:border-darkBorder font-mono text-[11px] sm:text-xs">Stitch</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-lightBg dark:bg-zinc-900 border border-lightBorder dark:border-darkBorder font-mono text-[11px] sm:text-xs">Figma Make</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-lightBg dark:bg-zinc-900 border border-lightBorder dark:border-darkBorder font-mono text-[11px] sm:text-xs">Cursor</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-lightBg dark:bg-zinc-900 border border-lightBorder dark:border-darkBorder font-mono text-[11px] sm:text-xs">Lovable</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-lightBg dark:bg-zinc-900 border border-lightBorder dark:border-darkBorder font-mono text-[11px] sm:text-xs">Antigravity</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-lightBg dark:bg-zinc-900 border border-lightBorder dark:border-darkBorder font-mono text-[11px] sm:text-xs">Gemini</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-lightBg dark:bg-zinc-900 border border-lightBorder dark:border-darkBorder font-mono text-[11px] sm:text-xs">Claude</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-lightBg dark:bg-zinc-900 border border-lightBorder dark:border-darkBorder font-mono text-[11px] sm:text-xs">ChatGPT</span>
+                    </div>
+                </div>
+
+                <!-- Pilar 2: Estrategia y Metodología CX/UX -->
+                <div class="rounded-2xl bg-white dark:bg-darkCard border border-lightBorder dark:border-darkBorder p-5 sm:p-6 space-y-4">
+                    <div class="w-10 h-10 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 flex items-center justify-center font-mono font-bold text-sm">
+                        CX
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white">Estrategia & Metodología CX/UX</h3>
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                        Modelado end-to-end, investigación avanzada y gobernanza de sistemas a escala corporativa.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                        <span class="px-2.5 py-1 rounded-lg bg-lightBg dark:bg-zinc-900 border border-lightBorder dark:border-darkBorder font-mono text-[11px] sm:text-xs">CX Strategy</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-lightBg dark:bg-zinc-900 border border-lightBorder dark:border-darkBorder font-mono text-[11px] sm:text-xs">UX Research</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-lightBg dark:bg-zinc-900 border border-lightBorder dark:border-darkBorder font-mono text-[11px] sm:text-xs">Customer Journey</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-lightBg dark:bg-zinc-900 border border-lightBorder dark:border-darkBorder font-mono text-[11px] sm:text-xs">Design Sprint</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-lightBg dark:bg-zinc-900 border border-lightBorder dark:border-darkBorder font-mono text-[11px] sm:text-xs">Design Systems</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-lightBg dark:bg-zinc-900 border border-lightBorder dark:border-darkBorder font-mono text-[11px] sm:text-xs">Heurística Nielsen</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-lightBg dark:bg-zinc-900 border border-lightBorder dark:border-darkBorder font-mono text-[11px] sm:text-xs">Tree Testing</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-lightBg dark:bg-zinc-900 border border-lightBorder dark:border-darkBorder font-mono text-[11px] sm:text-xs">Card Sorting</span>
+                    </div>
+                </div>
+
+                <!-- Pilar 3: Herramientas de Diseño y Producto -->
+                <div class="rounded-2xl bg-white dark:bg-darkCard border border-lightBorder dark:border-darkBorder p-5 sm:p-6 space-y-4">
+                    <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center font-mono font-bold text-sm">
+                        UI
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white">Herramientas de Diseño & Producto</h3>
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                        Prototipado de alta fidelidad, testing remoto con usuarios y desarrollo visual no-code.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                        <span class="px-2.5 py-1 rounded-lg bg-lightBg dark:bg-zinc-900 border border-lightBorder dark:border-darkBorder font-mono text-[11px] sm:text-xs">Figma</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-lightBg dark:bg-zinc-900 border border-lightBorder dark:border-darkBorder font-mono text-[11px] sm:text-xs">FigJam</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-lightBg dark:bg-zinc-900 border border-lightBorder dark:border-darkBorder font-mono text-[11px] sm:text-xs">Maze</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-lightBg dark:bg-zinc-900 border border-lightBorder dark:border-darkBorder font-mono text-[11px] sm:text-xs">Miro</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-lightBg dark:bg-zinc-900 border border-lightBorder dark:border-darkBorder font-mono text-[11px] sm:text-xs">Optimal Workshop</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-lightBg dark:bg-zinc-900 border border-lightBorder dark:border-darkBorder font-mono text-[11px] sm:text-xs">Webflow</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-lightBg dark:bg-zinc-900 border border-lightBorder dark:border-darkBorder font-mono text-[11px] sm:text-xs">Adobe CC</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         7. CONTACTO DIRECTO & FORMULARIO FUNCIONAL
+    ========================================================== -->
+    <section id="contacto" class="py-12 sm:py-16 lg:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-3xl bg-white dark:bg-darkCard border border-lightBorder dark:border-darkBorder p-5 sm:p-10 lg:p-12 shadow-sm">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12">
+                    
+                    <!-- Columna Izquierda (5 Cols): Tarjeta Personal & Canales Directos -->
+                    <div class="lg:col-span-5 space-y-6 sm:space-y-7">
+                        <div class="flex items-center gap-3.5">
+                            <img id="contact-mini-photo"
+                                 src="https://drive.google.com/thumbnail?id=1xPplL0SJlH6hyFU2Bh5z4ZdX57TSC3rm&sz=w400"
+                                 referrerpolicy="no-referrer"
+                                 alt="Andrés Gómez Fá"
+                                 onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='https://lh3.googleusercontent.com/d/1xPplL0SJlH6hyFU2Bh5z4ZdX57TSC3rm';}else{this.onerror=null;this.src='https://placehold.co/300x300/18181b/f4f4f5?text=AGF';}"
+                                 class="w-14 h-14 rounded-2xl object-cover object-top border border-lightBorder dark:border-darkBorder shrink-0">
+                            <div>
+                                <h3 class="font-display font-bold text-base text-zinc-900 dark:text-white">Andrés Gómez Fá</h3>
+                                <p class="font-mono text-xs text-zinc-500 dark:text-zinc-400">Senior Lead CX & UX Strategy</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2.5 sm:space-y-3">
+                            <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-zinc-900 dark:text-white">
+                                Construyamos el próximo salto de tu producto.
+                            </h2>
+                            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                Disponible para roles de liderazgo CX/UX, consultoría estratégica de producto, sprints de Discovery AI-Driven y diseño de sistemas complejos.
+                            </p>
+                        </div>
+
+                        <!-- Accesos Directos -->
+                        <div class="space-y-3">
+                            <a href="https://wa.me/542645151512?text=Hola%20Andr%C3%A9s%2C%20te%20contacto%20desde%20tu%20portfolio." target="_blank" rel="noopener noreferrer" class="min-h-[60px] flex items-center justify-between p-3.5 sm:p-4 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/15 border border-emerald-500/25 transition group">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center font-bold text-sm shrink-0">WA</span>
+                                    <div>
+                                        <div class="text-xs font-semibold text-zinc-900 dark:text-white">WhatsApp Directo</div>
+                                        <div class="font-mono text-xs text-emerald-700 dark:text-emerald-400">+54 264 5151 512</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 group-hover:translate-x-1 transition-transform shrink-0">Escribir →</span>
+                            </a>
+
+                            <div class="min-h-[60px] flex items-center justify-between gap-2 p-3.5 sm:p-4 rounded-2xl bg-lightBg dark:bg-zinc-900/80 border border-lightBorder dark:border-darkBorder">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <span class="w-9 h-9 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 flex items-center justify-center font-mono font-bold text-xs shrink-0">@</span>
+                                    <div class="min-w-0">
+                                        <div class="text-xs font-semibold text-zinc-900 dark:text-white">Correo Electrónico</div>
+                                        <div class="font-mono text-[11px] sm:text-xs text-zinc-600 dark:text-zinc-400 truncate">andresagustingomezfa@gmail.com</div>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="copyEmailAddress()" class="min-h-[36px] px-3 py-1.5 rounded-lg bg-white dark:bg-darkCard border border-lightBorder dark:border-darkBorder font-mono text-[11px] font-medium hover:border-zinc-400 transition shrink-0">
+                                    Copiar
+                                </button>
+                            </div>
+
+                            <div class="grid grid-cols-2 sm:flex sm:items-center gap-2.5 pt-1 font-mono text-xs">
+                                <a href="https://www.behance.net/andresagusb532" target="_blank" rel="noopener noreferrer" class="min-h-[42px] inline-flex items-center justify-center px-3.5 py-2 rounded-xl bg-lightBg dark:bg-zinc-900 border border-lightBorder dark:border-darkBorder hover:border-zinc-400 transition">
+                                    Behance ↗
+                                </a>
+                                <a href="https://www.linkedin.com/in/andresgomezfa" target="_blank" rel="noopener noreferrer" class="min-h-[42px] inline-flex items-center justify-center px-3.5 py-2 rounded-xl bg-lightBg dark:bg-zinc-900 border border-lightBorder dark:border-darkBorder hover:border-zinc-400 transition">
+                                    LinkedIn ↗
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha (7 Cols): Formulario de Contacto -->
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="p-5 sm:p-8 rounded-2xl bg-lightBg dark:bg-zinc-900/60 border border-lightBorder dark:border-darkBorder space-y-4 sm:space-y-5">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white">Enviar mensaje directo</h3>
+                                <span class="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">Respuesta &lt; 24h</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="space-y-1.5">
+                                    <label for="sender-name" class="block font-mono text-xs text-zinc-600 dark:text-zinc-400">Tu nombre *</label>
+                                    <input id="sender-name" type="text" required placeholder="Ej. Martín Rodríguez" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white dark:bg-darkCard border border-lightBorder dark:border-darkBorder text-base sm:text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-zinc-900 dark:focus:border-white transition">
+                                </div>
+
+                                <div class="space-y-1.5">
+                                    <label for="sender-email" class="block font-mono text-xs text-zinc-600 dark:text-zinc-400">Tu correo *</label>
+                                    <input id="sender-email" type="email" required placeholder="nombre@empresa.com" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white dark:bg-darkCard border border-lightBorder dark:border-darkBorder text-base sm:text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-zinc-900 dark:focus:border-white transition">
+                                </div>
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <label for="sender-topic" class="block font-mono text-xs text-zinc-600 dark:text-zinc-400">Motivo de consulta</label>
+                                <select id="sender-topic" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white dark:bg-darkCard border border-lightBorder dark:border-darkBorder text-base sm:text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-zinc-900 dark:focus:border-white transition">
+                                    <option value="Consultoría Estratégica CX/UX">Consultoría Estratégica CX/UX</option>
+                                    <option value="Liderazgo de Producto / UX Lead">Liderazgo de Producto / UX Lead</option>
+                                    <option value="Discovery & MVP AI-Driven">Discovery & MVP AI-Driven</option>
+                                    <option value="Auditoría Heurística / Design System">Auditoría Heurística / Design System</option>
+                                    <option value="Otro proyecto">Otro proyecto</option>
+                                </select>
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <label for="sender-message" class="block font-mono text-xs text-zinc-600 dark:text-zinc-400">Mensaje *</label>
+                                <textarea id="sender-message" rows="4" required placeholder="Contame brevemente sobre el desafío, equipo o producto que estás impulsando..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-darkCard border border-lightBorder dark:border-darkBorder text-base sm:text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-zinc-900 dark:focus:border-white transition resize-none"></textarea>
+                            </div>
+
+                            <div class="pt-1">
+                                <button type="submit" class="w-full min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition shadow-sm">
+                                    <span>Enviar por WhatsApp</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path d="M5 12h14M12 5l7 7-7 7"></path>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <!-- Feedback visual del formulario -->
+                            <div id="form-feedback" class="hidden p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-800 dark:text-emerald-300"></div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         8. FOOTER MINIMALISTA
+    ========================================================== -->
+    <footer class="border-t border-lightBorder dark:border-darkBorder py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400 text-center sm:text-left">
+            <div class="font-mono">
+                © 2026 Andrés Gómez Fá — Senior Lead CX & UX Strategy Specialist.
+            </div>
+            <div class="flex items-center gap-5 font-mono">
+                <a href="https://www.behance.net/andresagusb532" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-white transition">Behance</a>
+                <a href="https://www.linkedin.com/in/andresgomezfa" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-white transition">LinkedIn</a>
+                <a href="https://wa.me/542645151512" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-white transition">WhatsApp</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         9. MODAL DE DETALLE DE CASO DE ESTUDIO (BOTTOM SHEET MOBILE)
+    ========================================================== -->
+    <div id="case-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-xs" onclick="if(event.target === this) closeCaseModal()">
+        <div class="w-full max-w-2xl rounded-t-3xl sm:rounded-3xl bg-white dark:bg-darkCard border border-lightBorder dark:border-darkBorder p-5 sm:p-8 shadow-2xl space-y-5 sm:space-y-6 max-h-[88vh] overflow-y-auto">
+            <!-- Indicador táctil mobile -->
+            <div class="w-10 h-1 rounded-full bg-zinc-300 dark:bg-zinc-700 mx-auto sm:hidden"></div>
+
+            <div class="flex items-start justify-between gap-4">
+                <div class="space-y-1">
+                    <span id="modal-tag" class="font-mono text-[11px] sm:text-xs text-emerald-600 dark:text-emerald-400 font-semibold"></span>
+                    <h3 id="modal-title" class="font-display font-bold text-xl sm:text-2xl text-zinc-900 dark:text-white"></h3>
+                </div>
+                <button type="button" onclick="closeCaseModal()" aria-label="Cerrar detalle" class="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white shrink-0">
+                    ✕
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                <div class="p-3.5 sm:p-4 rounded-2xl bg-lightBg dark:bg-zinc-900 border border-lightBorder dark:border-darkBorder">
+                    <div class="font-mono text-[11px] uppercase text-zinc-400">Impacto Medido</div>
+                    <div id="modal-impact" class="font-display font-bold text-base sm:text-lg text-emerald-600 dark:text-emerald-400 mt-1"></div>
+                    <div id="modal-impact-sub" class="text-xs font-medium text-zinc-600 dark:text-zinc-400 mt-0.5 hidden"></div>
+                </div>
+                <div class="p-3.5 sm:p-4 rounded-2xl bg-lightBg dark:bg-zinc-900 border border-lightBorder dark:border-darkBorder">
+                    <div class="font-mono text-[11px] uppercase text-zinc-400">Rol & Alcance</div>
+                    <div id="modal-role" class="font-semibold text-sm text-zinc-900 dark:text-white mt-1"></div>
+                </div>
+            </div>
+
+            <div class="space-y-3 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                <div>
+                    <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-1">Desafío & Contexto</h4>
+                    <p id="modal-challenge"></p>
+                </div>
+                <div>
+                    <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-1">Ejecución & Metodología</h4>
+                    <p id="modal-solution"></p>
+                </div>
+            </div>
+
+            <div class="pt-4 border-t border-lightBorder dark:border-darkBorder flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+                <a href="https://www.behance.net/andresagusb532" target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 font-semibold text-xs hover:opacity-90 transition">
+                    <span>Ver presentación visual en Behance</span>
+                    <span>↗</span>
+                </a>
+                <button type="button" onclick="closeCaseModal()" class="min-h-[44px] px-4 py-2.5 rounded-xl border border-lightBorder dark:border-darkBorder text-xs font-medium text-zinc-600 dark:text-zinc-300">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast de Notificación -->
+    <div id="toast-notification" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 z-50 hidden px-4 py-3 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 font-mono text-xs shadow-lg text-center sm:text-left"></div>
+
+    <!-- =========================================================
+         JAVASCRIPT DE INTERACTIVIDAD
+    ========================================================== -->
+    <script>
+        // 1. Reloj en Vivo San Juan, Argentina (GMT-3)
+        function updateLiveClock() {
+            const clockEls = document.querySelectorAll('.live-clock-text');
+            if (!clockEls.length) return;
+            let timeStr = '--:--';
+            try {
+                const now = new Date();
+                const formatter = new Intl.DateTimeFormat('es-AR', {
+                    timeZone: 'America/Argentina/San_Juan',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: false
+                });
+                timeStr = formatter.format(now);
+            } catch (e) {
+                const now = new Date();
+                timeStr = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+            }
+            clockEls.forEach(el => { el.textContent = timeStr; });
+        }
+        updateLiveClock();
+        setInterval(updateLiveClock, 15000);
+
+        // 2. Alternador de Tema Claro / Oscuro
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        if (themeToggleBtn) {
+            themeToggleBtn.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+            });
+        }
+
+        // 4. Control de Profundidad de Lectura (5 min Ejecutivo vs 20 min Inmersión)
+        let currentDepth = '5min';
+
+        function setReadingDepth(mode) {
+            currentDepth = mode;
+            const btn5 = document.getElementById('btn-depth-5min');
+            const btn20 = document.getElementById('btn-depth-20min');
+            const badge = document.getElementById('reading-mode-badge');
+            const hint = document.getElementById('reading-mode-hint');
+            const sum5 = document.getElementById('hero-summary-5min');
+            const sum20 = document.getElementById('hero-summary-20min');
+            const sectionToggleText = document.getElementById('section-depth-toggle-text');
+            const deepBlocks = document.querySelectorAll('.deep-only');
+
+            if (mode === '5min') {
+                btn5.className = 'min-h-[42px] flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-xs';
+                btn20.className = 'min-h-[42px] flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white';
+                badge.textContent = 'Vista Ejecutiva';
+                hint.textContent = 'Ideal para reclutadores y líderes: métricas clave, impacto directo y selección curada de casos.';
+                sum5.classList.remove('hidden');
+                sum20.classList.add('hidden');
+                deepBlocks.forEach(el => el.classList.add('hidden'));
+                if (sectionToggleText) sectionToggleText.textContent = 'Cambiar a versión extendida';
+            } else {
+                btn20.className = 'min-h-[42px] flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-xs';
+                btn5.className = 'min-h-[42px] flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white';
+                badge.textContent = 'Inmersión 20 min';
+                hint.textContent = 'Lectura extendida: detalle metodológico de cada caso, cuentas regionales y desglose completo de carrera.';
+                sum5.classList.add('hidden');
+                sum20.classList.remove('hidden');
+                deepBlocks.forEach(el => el.classList.remove('hidden'));
+                if (sectionToggleText) sectionToggleText.textContent = 'Volver a versión ejecutiva';
+            }
+        }
+
+        function toggleReadingDepth() {
+            setReadingDepth(currentDepth === '5min' ? '20min' : '5min');
+        }
+
+        // 5. Datos y Modal de Casos de Estudio
+        const caseStudies = {
+            loyalty: {
+                tag: 'BANCA & FIDELIZACIÓN • SANTANDER',
+                title: 'Programa de Loyalty para Banca (Rewards & LATAM Pass)',
+                impact: '+22% Conversión en flujo principal',
+                role: 'UX Lead (Equipo de 3 diseñadores)',
+                challenge: 'El ecosistema regional de fidelización presentaba fricciones críticas en el descubrimiento y canje de beneficios, afectando la tasa de conversión y consistencia visual entre módulos.',
+                solution: 'Lideré workshops de ideación in-situ en Santiago de Chile, reestructuré la arquitectura de información mediante Card Sorting y Tree Testing, y establecí reglas de gobernanza sobre el Design System corporativo.'
+            },
+            yendly: {
+                tag: 'MOBILE PRODUCT • PLAY STORE & APP STORE',
+                title: 'Case Study Yendly — Producto Digital End-to-End',
+                impact: '+150% de base de usuarios tras salir a producción',
+                role: 'Lead Product Designer',
+                challenge: 'Realizar un assessment profundo del diseño original del MVP, identificando oportunidades clave para que la propuesta de valor cobrara verdadero sentido y resultara intuitiva para los usuarios.',
+                solution: 'Elevé el producto a otro nivel mediante propuestas estructurales como la "pantalla de recomendados", que se convirtió en el núcleo de la experiencia, acompañando la evolución de flujos y sistema de diseño hasta su lanzamiento en tiendas.'
+            },
+            theone: {
+                tag: 'LOYALTY & MOBILE APP • MONTERREY, MÉXICO',
+                title: 'Estrategia CX/UX & Producto — App The One (Logrand)',
+                impact: 'Design System "Menta" instalado',
+                impactSub: 'en app productiva y flujos validados',
+                role: 'Lead CX/UX Consultant',
+                challenge: 'Elevar la madurez UX/CX de la aplicación The One y resolver recorridos críticos de usuario conectando la experiencia digital con los procesos y la operación interna del negocio.',
+                solution: 'Arranqué con un assessment y levantamiento heurístico para detectar fricciones, seguido de un workshop de arquetipos y el mapeo de Customer Journey Map y Service Blueprint. Sobre esa base definimos flujos clave, construimos e instalamos el Design System "Menta" en la app, realizamos testeos con usuarios y ejecutamos el handoff a desarrollo.'
+            },
+            tarjeta: {
+                tag: 'BANCA SÚPER-AFLUENTE • VISA & BANCO PACÍFICO',
+                title: 'Revalorización de Experiencia para Tarjeta Premium',
+                impact: '-30% tiempo de validación de concepto',
+                role: 'UX Lead Consultant',
+                challenge: 'Definir una propuesta diferencial para el segmento súper-afluente, en Ecuador que conectara beneficios exclusivos con una experiencia digital de alto estándar.',
+                solution: 'Dirigí workshops de co-creación y Discovery in-situ, en Quito junto a equipos de Visa y Banco Pacífico, modelando el Customer Journey end-to-end del tarjetahabiente.'
+            }
+        };
+
+        function openCaseModal(key) {
+            const data = caseStudies[key];
+            if (!data) return;
+            document.getElementById('modal-tag').textContent = data.tag;
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-impact').textContent = data.impact;
+            const impactSubEl = document.getElementById('modal-impact-sub');
+            if (data.impactSub) {
+                impactSubEl.textContent = data.impactSub;
+                impactSubEl.classList.remove('hidden');
+            } else {
+                impactSubEl.textContent = '';
+                impactSubEl.classList.add('hidden');
+            }
+            document.getElementById('modal-role').textContent = data.role;
+            document.getElementById('modal-challenge').textContent = data.challenge;
+            document.getElementById('modal-solution').textContent = data.solution;
+
+            const modal = document.getElementById('case-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCaseModal() {
+            const modal = document.getElementById('case-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeCaseModal();
+            }
+        });
+
+        // 6. Utilidades de Copiado y Formulario de Contacto
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3200);
+        }
+
+        function copyEmailAddress() {
+            const email = 'andresagustingomezfa@gmail.com';
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('✓ Correo copiado: ' + email);
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            sendFormViaWhatsApp();
+        }
+
+        function sendFormViaWhatsApp() {
+            const name = document.getElementById('sender-name').value.trim();
+            const email = document.getElementById('sender-email').value.trim();
+            const topic = document.getElementById('sender-topic').value;
+            const message = document.getElementById('sender-message').value.trim();
+
+            const feedback = document.getElementById('form-feedback');
+            feedback.innerHTML = `<strong>✓ Mensaje listo para Andrés Gómez Fá.</strong> Abriendo WhatsApp hacia <code>+54 264 5151 512</code>...`;
+            feedback.classList.remove('hidden');
+
+            const text = encodeURIComponent(`Hola Andrés, soy ${name}${email ? ` (${email})` : ''}.\nMotivo: ${topic}\n\n${message}`);
+            window.open(`https://wa.me/542645151512?text=${text}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // 7. Scrollspy para resaltar la sección activa en el Header Sticky
+        const sectionIds = ['casos', 'trayectoria', 'stack', 'contacto'];
+        function updateActiveNavLink() {
+            const scrollPos = window.scrollY + 140;
+            let currentId = '';
+
+            sectionIds.forEach(id => {
+                const section = document.getElementById(id);
+                if (section && section.offsetTop <= scrollPos) {
+                    currentId = id;
+                }
+            });
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                const target = link.getAttribute('data-nav-link');
+                if (target === currentId) {
+                    link.classList.add('bg-white', 'dark:bg-zinc-800', 'text-zinc-900', 'dark:text-white', 'font-semibold', 'shadow-2xs');
+                    link.classList.remove('text-zinc-600', 'dark:text-zinc-300');
+                } else {
+                    link.classList.remove('bg-white', 'dark:bg-zinc-800', 'text-zinc-900', 'dark:text-white', 'font-semibold', 'shadow-2xs');
+                    link.classList.add('text-zinc-600', 'dark:text-zinc-300');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNavLink, { passive: true });
+        window.addEventListener('load', updateActiveNavLink);
+    </script>
+</body>
+</html>
